@@ -1,0 +1,32 @@
+# User menu. A line that starts in the first column is an entry: hot key and title.
+# Indented lines below it are commands of cmd.exe. Lines with + show an entry only if the condition holds,
+# lines with = select it by default. Conditions: f pattern, d pattern, t type, x program, u user, combined with & | !
+# Macros: %f current file  %s selected files  %d directory  %b name without extension  %{text} asks a question.
+
+@       Run a command on the current file
+        %{Enter command} %f
+        pause
+
++ t t | t r
+3       Compress the selected files (tar.gz)
+        tar -czf %{Archive name without extension}.tar.gz %s
+
++ t t | t r
+4       Compress the selected files (zip)
+        tar -a -cf %{Archive name without extension}.zip %s
+
++ f *.zip | f *.tar | f *.tar.gz | f *.tgz | f *.tar.xz | f *.tar.bz2
+x       Extract the archive here
+        tar -xf %f
+
++ t r
+s       Show the SHA-256 checksum
+        certutil -hashfile %f SHA256
+        pause
+
+o       Open this directory in Explorer
+        start "" explorer .
+
+g       Git status
+        git status
+        pause

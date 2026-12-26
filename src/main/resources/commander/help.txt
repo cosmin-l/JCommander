@@ -1,0 +1,256 @@
+[[contents]] Contents
+
+Commander is a file manager with two panels, a viewer, an editor and a
+file comparison tool for text terminals.
+
+  {The main screen|main}            what you see
+  {Panel keys|panel}                moving, marking, working with files
+  {Keys after Ctrl-X|ctrlx}         links, permissions, comparing and more
+  {The command line|cmdline}        typing commands, history, completion
+  {Copying and moving|copy}         masks, conflicts, background jobs
+  {Archives and remote files|vfs}   zip, tar, FTP, SFTP and shell links
+  {Finding files|find}              search by name and content
+  {Viewer|viewer}                   reading text and binary files
+  {Editor|editor}                   writing text
+  {Comparing files|diffviewer}      side by side differences
+  {Configuration files|config}      key map, skins, menus, associations
+
+If your terminal does not send function keys, press Esc and then a
+digit: Esc 1 is F1, Esc 0 is F10. Alt combinations can be typed as Esc
+followed by the key.
+
+[[main]] The main screen
+
+The two panels show directories. One of them is active: it has the
+cursor and most commands work on it. The other one is usually the
+target for copying and moving. Tab changes the active panel.
+
+Below the panels are the hint line, the command line and the function
+key bar. F9 opens the menu at the top.
+
+A panel can also show a directory tree, details about the current file
+or a preview of it. Choose these in the Left and Right menus or with
+{Ctrl-X keys|ctrlx}.
+
+The mouse works too: click to move the cursor, double click to open,
+right click to mark, turn the wheel to scroll. A click on a column
+title sorts by that column, a second click reverses the order.
+
+See also: {Panel keys|panel}
+
+[[panel]] Panel keys
+
+  Up Down PgUp PgDn Home End   move the cursor
+  Enter              open a directory, archive, program or document
+  Tab                go to the other panel
+  Insert, Ctrl-T     mark or unmark the file
+  Shift-Up/Down      mark while moving
+  + \ *              mark a group, unmark a group, invert the marks
+  Alt-+              mark all files with the same extension
+  Ctrl-S, Alt-S      quick search: type the start of a name
+  Ctrl-Space         compute the size of a directory
+  Ctrl-PgUp/PgDn     go to the parent or into the directory
+  Ctrl-R             read the directories again
+
+  F2  user menu            F3  view (Shift-F3 without filters)
+  F4  edit (Shift-F4 new)  F5  copy (Shift-F5 in this directory)
+  F6  move or rename (Shift-F6 rename in this directory)
+  F7  make a directory     F8  delete
+  F9  menu                 F10 quit
+
+  Alt-.   show or hide hidden files
+  Alt-T   next listing format
+  Alt-,   split the screen the other way
+  Alt-I   show this directory in the other panel
+  Alt-O   open the current directory in the other panel
+  Alt-Y Alt-U Alt-Shift-H   previous, next, list of directories
+  Alt-C   quick cd         Ctrl-\  directory hotlist
+  Alt-?   {find files|find}        Ctrl-U  swap the panels
+  Alt-F1 Alt-F2   choose the drive of the left or right panel
+  Alt-`   list of open viewers and editors; Alt-} and Alt-{ switch
+  Ctrl-O  show the output of your commands
+  Alt-Shift-E  files viewed and edited recently
+  Alt-E   encoding of the file names (zip, tar, cpio, FTP)
+
+In a directory tree F4 makes the other panel follow the cursor, and F5,
+F6, F7 and F8 copy, move, create and delete directories.
+
+[[ctrlx]] Keys after Ctrl-X
+
+Press Ctrl-X, release it, then press:
+
+  c  permissions (attributes on Windows)     o  owner and group
+  e  extended attributes on Linux            l  hard link
+  s  symbolic link                           v  relative symbolic link
+  Ctrl-S  change the target of a link
+  i  information panel                       q  quick view panel
+  r  tree panel                              h  add to the hotlist
+  d  compare the directories                 Ctrl-D  compare two files
+  !  fill the panel from a command           j  background jobs
+  a  open archives and connections
+  t  put the marked files on the command line (Ctrl-T: other panel)
+  p  put the directory on the command line (Ctrl-P: other panel)
+  Enter  put the target of a link on the command line
+
+[[cmdline]] The command line
+
+Everything you type goes to the command line. Enter runs it in the
+directory of the active panel. "cd" changes the panel and understands
+archives and addresses such as cd sftp://user@host/dir.
+
+  Alt-Enter       insert the name of the current file
+  Alt-Tab         complete a command, file or variable
+  Alt-P Alt-N     previous and next command
+  Alt-H           choose from the history
+  Ctrl-A Ctrl-E   start and end of the line
+  Ctrl-W Ctrl-K   delete a word, delete to the end
+  Ctrl-Y          insert the deleted text
+  Ctrl-Q          insert the next key literally
+
+The commands run in one shell that stays alive, so variables and aliases
+are kept. Ctrl-O switches to it and back. On Windows this is cmd.exe;
+another shell such as pwsh.exe can be set in Options, Configuration.
+"cd" also searches the directories in the variable CDPATH, and ~name is
+the home directory of another user on Unix systems.
+
+[[copy]] Copying and moving
+
+F5 and F6 ask for a source mask and a target. If the target is a
+directory, files keep their names. The last part of the target can
+contain wildcards that are filled from the mask:
+
+  mask *.txt, target *.bak         a.txt becomes a.bak
+  mask *, target /backup/\u*       a capital first letter
+
+\u and \l change the next letter, \U and \L everything up to \E. With
+"Using shell patterns" off, the mask is a regular expression and \1 to
+\9 insert its groups.
+
+If a target exists you can overwrite, skip, append or resume, or give
+one answer for all files. "Background" lets the operation continue while
+you work; Ctrl-X j lists the running jobs.
+
+"Never replace a file by an empty one" protects targets from sources
+without contents. With the option "Safe overwrite" the old file stays
+until the new one is complete.
+
+[[vfs]] Archives and remote files
+
+Press Enter on an archive to open it like a directory. zip, tar (also
+compressed), 7z and cpio archives can be changed: copy files into them,
+delete, rename or edit. deb, rpm, ar, arj, iso and single compressed
+files are read-only. With 7-Zip installed, rar, cab, lzh and more open
+too. An empty file named new.zip or new.tar.gz becomes a new archive.
+
+  ftp://[user[:password]@]host[:port]/dir     also ftps://
+  sftp://[user@]host[:port]/dir
+  sh://[user@]host[:port]/dir                 needs only a shell
+
+These can be browsed too, but not changed:
+
+  name.patch, name.diff     one entry for every changed file
+  name.mbox                 one entry for every message
+  name.ls-lR                a stored recursive listing
+  gitfs://revision          the files of a git commit
+  dpkg:// or rpms://        the installed packages
+  undel://partition         deleted files of an ext2 file system
+
+Undelete finds the contents but not the names. It only works as long as
+the space was not used again, and hardly ever on ext3 and ext4 or when
+the ext4 driver wrote the file system. Copy the files somewhere else.
+
+Unused connections and archives are closed after ten minutes; see
+Options, Virtual FS, also for FTP proxies and passwords.
+
+Paths into archives look like /tmp/a.tar.gz/utar://docs. A program in
+the directory extfs.d of the {configuration|config} can add archive types. It
+is named after the extension and called with: list ARCHIVE, copyout
+ARCHIVE STORED FILE, copyin ARCHIVE STORED FILE, rm, mkdir and rmdir
+ARCHIVE STORED. "list" prints lines like ls -l.
+
+[[find]] Finding files
+
+The file name can hold several patterns separated by semicolons. If you
+fill in "Content", only files that contain the text are listed, with the
+line number.
+
+While the list grows you can view or edit files, stop and continue the
+search, or press "Panelize" to work with the results in the panel.
+
+[[viewer]] Viewer
+
+  Arrows, PgUp, PgDn, Home, End   move
+  F2   wrap long lines            F4   hexadecimal mode
+  F5   go to line, percent or offset
+  F7 / ?  search, n and N repeat  F8   raw or processed contents
+  F9   show formatting            Alt-R  ruler
+  F    follow a growing file      Alt-E  encoding
+  m r  set and visit a bookmark
+  Ctrl-F Ctrl-B   next and previous file
+  F3 F10 q        close
+
+In hexadecimal mode F2 starts editing, Tab changes between the numbers
+and the text, F6 saves.
+
+[[editor]] Editor
+
+  F2  save (F12 save as)          F3  start or end marking
+  Shift-F3  mark columns          Shift-Arrows  mark
+  F5  copy the block              F6  move the block
+  F8  delete the block            F4  replace
+  F7  search (Shift-F7 again)     F9  menu
+  Ctrl-U  undo   Alt-R  redo      Ctrl-Y  delete the line
+  Ctrl-C Ctrl-X Ctrl-V  clipboard Ctrl-F  save the block to a file
+  Alt-L  go to line               Alt-N  line numbers
+  Alt-B  matching bracket         Alt-Tab  complete the word
+  Alt-K Alt-J Alt-I  set, next and previous bookmark
+  Alt-P  format the paragraph     Alt-T  sort the block
+  Alt-U  insert command output    Ctrl-P  check spelling
+  Ctrl-R  record a macro and bind it to a key    Ctrl-E  play it
+  Alt-Enter  find a definition using a tags or TAGS file
+  Alt-- Alt-=  back to where you came from, and forward again
+  Tab, Shift-Tab  indent or unindent the marked lines
+
+Several files can be open in windows, see the Window menu:
+
+  Alt-F5  window or full screen   Alt-F6  move    Alt-F8  resize
+  Ctrl-Alt-N Ctrl-Alt-P   next and previous window
+
+With the mouse drag the title to move a window and the lower right
+corner to resize it.
+
+In replacements for regular expressions use \1 to \9 for groups and &
+for the whole match.
+
+[[diffviewer]] Comparing files
+
+  n p   next and previous difference      F7  search
+  F5    copy the difference to the right  Shift-F5  to the left
+  F2    save                              F4, Shift-F4  edit a file
+  F9    options                           Ctrl-U  swap the files
+  l     line numbers                      s   status column
+  Alt-L go to line                        Alt-E  encoding
+  < > = move the divider                  2 3 4 8  tab width
+  F10   close
+
+[[config]] Configuration files
+
+The directory is %APPDATA%\commander on Windows and ~/.config/commander
+elsewhere. COMMANDER_HOME or the option -C choose another one. The
+files are created when you edit them from the Command menu.
+
+  commander.ini      all options
+  keymap.ini         key bindings; Options, Learn keys shows key names
+  ext.ini            programs for opening, viewing and editing files
+  menu.unix, menu.windows   the user menu (F2)
+  menu.editor        the user menu of the editor
+  filehighlight.ini  colors of file types
+  syntax.conf        highlighting rules of the editor
+  skins/NAME.ini     color schemes
+  hotlist, history   saved directories and input
+
+Some options have no dialog and are set in the section [options] of
+commander.ini: mail_program (used by the editor), file names and paths
+in clipboard_store and clipboard_paste (own clipboard commands).
+
+A file .commander.menu in a directory replaces the user menu there.

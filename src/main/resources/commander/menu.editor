@@ -1,0 +1,31 @@
+# Menu of the editor (F11 or File, User menu). The format is the same as in the menu of the panels.
+# Before a command runs, the marked block is stored in the file %b; its new contents replace the block afterwards.
+# More macros: %f file  %c column  %l line  %i spaces up to the cursor  %y syntax. Condition: y pattern (syntax).
+
++ x /bin/sh
+s       Sort the marked lines
+        sort %b > %b.tmp && mv %b.tmp %b
+
++ x /bin/sh
+u       Remove repeated lines from the block
+        awk '!seen[$0]++' %b > %b.tmp && mv %b.tmp %b
+
++ x /bin/sh
+d       Insert date and time
+        date '+%%Y-%%m-%%d %%H:%%M' | tr -d '\n' > %b
+
++ x /bin/sh
+c       Count lines, words and characters of the block
+        wc %b
+
++ ! x /bin/sh
+s       Sort the marked lines
+        sort %b /o %b
+
++ ! x /bin/sh
+d       Insert date and time
+        powershell -NoProfile -Command "[IO.File]::WriteAllText($env:CMDR_BLOCK, (Get-Date -Format 'yyyy-MM-dd HH:mm'))"
+
++ ! x /bin/sh
+c       Count the lines of the block
+        find /c /v "" %b

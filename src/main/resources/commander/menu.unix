@@ -1,0 +1,47 @@
+# User menu. A line that starts in the first column is an entry: hot key and title.
+# Indented lines below it are shell commands. Lines with + show an entry only if the condition holds,
+# lines with = select it by default. Conditions: f pattern, d pattern, t type, x program, u user, combined with & | !
+# Macros: %f current file  %s selected files  %d directory  %b name without extension  %{text} asks a question.
+
+@       Run a command on the current file
+        CMD=%{Enter command}
+        $CMD %f
+
++ t t | t r
+3       Compress the selected files (tar.gz)
+        tar -czf %{Archive name without extension}.tar.gz %s
+
++ t t | t r
+4       Compress the selected files (zip)
+        zip -r %{Archive name without extension}.zip %s
+
++ t d
+y       Compress the current directory (tar.xz)
+        tar -cJf %f.tar.xz %p
+
++ f *.tar.gz | f *.tgz | f *.tar.xz | f *.tar.bz2 | f *.tar.zst | f *.tar
+x       Extract the archive here
+        tar -xf %f
+
++ f *.zip
+x       Extract the archive here
+        unzip %f
+
++ t r
+s       Show checksums
+        sha256sum %s 2>/dev/null || shasum -a 256 %s
+        printf 'Press Enter'; read -r _
+
++ f *.sh | f *.py | f *.pl
+r       Run the script
+        chmod +x %f; %f
+        printf 'Press Enter'; read -r _
+
++ x /usr/bin/git & d .
+g       Git status
+        git status
+        printf 'Press Enter'; read -r _
+
+d       Find large files below this directory
+        du -a . | sort -n | tail -30
+        printf 'Press Enter'; read -r _
